@@ -143,19 +143,29 @@ def _componer(src, provincia, anio, autor, pal, pct=None, nombres=None, T=None, 
     al = np.where(al > 0.95, al, np.clip((al - 0.012) / 0.988, 0, 1) * ramp(hh)[:, None] * ramp(ww)[None, :])   # sombra sin borde de cuadro
     a_[..., 3] = (al * 255).astype(np.uint8); r = Image.fromarray(a_, "RGBA")
     RW, RH = r.size; S = RW / 3600.0
-    n = len(pal); sup, inf = int(900 * S), int((820 + 90 * n + (150 if pct else 0)) * S); CW, CH = RW, RH + sup + inf
+    def _partir(t):                                   # "Nombre (nota)" -> ("Nombre", "nota"): la nota va en una segunda línea más pequeña
+        p = t.split(" (", 1); return p[0], (p[1].rstrip(")") if len(p) > 1 else "")
+    filas = {c: _partir(nombres[c]) for c in pal}
+    alto_leg = sum(90 + (50 if filas[c][1] else 0) for c in pal)                       # altura de la leyenda con las notas de transición
+    n = len(pal); sup, inf = int(900 * S), int((820 + alto_leg + (150 if pct else 0)) * S); CW, CH = RW, RH + sup + inf
     img = Image.new("RGBA", (CW, CH), (255, 255, 255, 255)); img.alpha_composite(r, (0, sup)); img = img.convert("RGB")
     dr = ImageDraw.Draw(img); F = lambda n, s: mc._fuente(n, int(s * S))
     centro = lambda t, y, fo, fill=(10, 10, 10): dr.text(((CW - dr.textlength(t, font=fo)) / 2, y * S), t, font=fo, fill=fill)
     centro(provincia, 140, F("Bold", 300)); centro(T.get("sub1", "Zonas de Vida"), 500, F("Regular", 95)); centro(T.get("sub2", "Sistema de Holdridge"), 625, F("Regular", 95))
     if pct:
         mc._pastel(img, int(CW - 900 * S), int(CH - 770 * S), int(380 * S), pct, pal, S, F, titulo=T.get("pastel", "% del territorio")); dr = ImageDraw.Draw(img)
-    lx = int(300 * S); ly = int(CH - (560 + 90 * n) * S)
+    lx = int(300 * S); ly = int(CH - (560 + alto_leg) * S)
     dr.text((lx, ly), "Leyenda", font=F("Regular", 115), fill=(20, 20, 20)); dr.text((lx, ly + 175 * S), T.get("clases", "Zonas de vida"), font=F("Regular", 74), fill=(20, 20, 20))
-    for k, c in enumerate(pal):
-        y = ly + (285 + k * 90) * S
+    disp = (CW - 900 * S - 380 * S - 150 * S - 300 * S if pct else CW - 150 * S) - (lx + 185 * S)   # ancho libre hasta las etiquetas del pastel (que no se pisen)
+    tam_l = 72
+    while tam_l > 44 and max(max(dr.textlength(m_, font=F("Regular", tam_l)), dr.textlength(sb, font=F("Regular", tam_l * 0.62))) for m_, sb in filas.values()) * 1.0 > disp / 1.0: tam_l -= 2
+    y = ly + 285 * S
+    for c in pal:
+        main, sub = filas[c]
         dr.rectangle([lx, y, lx + 135 * S, y + 64 * S], fill=pal[c], outline=(225, 225, 225) if sum(pal[c]) > 650 else None)
-        dr.text((lx + 185 * S, y - 6 * S), nombres[c], font=F("Regular", 72), fill=(20, 20, 20))
+        dr.text((lx + 185 * S, y - 6 * S), main, font=F("Regular", tam_l), fill=(20, 20, 20))
+        if sub: dr.text((lx + 185 * S, y + 74 * S), sub, font=F("Regular", tam_l * 0.62), fill=(95, 95, 95)); y += 50 * S
+        y += 90 * S
     pie = T.get("pie") or (f"Fuente: {mc.zv.FUENTE_CORTA} y {mc.nombre_dem(dem)} | Límite: {fuente_lim}" + (f" | {autor}" if autor else "") + " | Blender+Claude")
     tam = 56
     while tam > 30 and dr.textlength(pie, font=F("Regular", tam)) > 0.94 * CW: tam -= 1          # que el pie quepa siempre en el ancho
