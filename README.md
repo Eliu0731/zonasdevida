@@ -1,0 +1,51 @@
+# Zonas de vida de Holdridge – provincias de RD
+
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliu0731/zonasdevida/blob/main/zonasdevida_colab.ipynb)
+
+Mapas por provincia de las **zonas de vida de Holdridge** de la República Dominicana sobre relieve Copernicus GLO-30, con los límites oficiales del IGN. Parte del proyecto [uso_cobertura](https://github.com/Eliu0731/uso_cobertura) (mismo diseño, panel y capas), pero la clasificación viene de una capa vectorial en lugar de la cobertura Esri.
+
+Tres diseños:
+- **Mapa con pastel** (`mapa_cobertura.py`): fondo blanco con sombra, gráfico «% del territorio», silueta y leyenda con km² por zona.
+- **Póster** (`mapa_poster.py`): fondo crema, leyenda con % y km² (y la transición de cada zona), barra de escala y créditos; horizontal o vertical según la forma de la provincia.
+- **3D con Blender** (`mapa_blender.py`): el mismo mapa renderizado con Cycles (sin las capas de rótulos todavía).
+
+Junto a cada mapa se escriben un **GeoPackage** con las zonas recortadas a la provincia y un **CSV** con km² y % por zona (áreas exactas por intersección vectorial, no por conteo de píxeles).
+
+## Uso
+**Colab:** abre `zonasdevida_colab.ipynb` (botón de arriba) y ejecuta las celdas en orden. La celda **Panel** (`panel_zonas.mostrar()`) da una lista con las 32 provincias, el tipo de mapa, el relieve (DEM), la calidad, y casillas de capas (pueblos, picos, montañas, ríos, huella construida).
+
+**Python:**
+```python
+import panel_zonas as pz
+pz.generar_una("Pedernales", "poster", pueblos=6, picos=4)        # devuelve [imagen, .gpkg, _zonas.csv]
+pz.generar_una("La Vega", "pastel", construida=True)
+```
+```python
+from mapa_cobertura import generar
+from mapa_poster import generar_poster
+lim = dict(archivo="provincias.gpkg", campo="TOPONIMIA")
+generar("Baoruco", limites=lim, pueblos=6, picos=4)
+generar_poster("Baoruco", limites=lim, montanas=3)
+```
+**Terminal:** `python mapa_poster.py "Baoruco" --ign --pueblos 6 --picos 4`
+
+Instalar dependencias: `pip install -r requirements.txt`. Blender se descarga con `mapa_blender.instalar_blender()` (~350 MB, una vez).
+
+## La capa de zonas de vida
+`datos/zonas_de_vida.gpkg` (EPSG:32619; 205 polígonos; campos `ZONAS`, `SIMBOLO`, `HECTARES`). Cada símbolo es una zona: **bs** bosque seco · **bh** húmedo · **bmh** muy húmedo · **bp** pluvial · **me** monte espinoso; **S** Subtropical · **MB** Montano Bajo · **M** Montano; `>` y `<` marcan transición hacia lo más húmedo o lo más seco. El catálogo (nombres, colores, orden) está en `zonas.py`; los colores van de lo seco (ocres) a lo pluvial (azules) en el piso Subtropical y en violetas para Montano Bajo y Montano.
+
+Notas sobre los datos:
+- Los 7 polígonos sin símbolo (el Lago Enriquillo y 6 lagunas; la de Oviedo coincide con el agua de Esri) forman la clase «Lagos y lagunas».
+- El archivo trae «tansición» y «transicion» sin tilde en dos nombres; los mapas usan los nombres normalizados de `zonas.py` (el símbolo es la clave).
+- Los huecos de la capa dentro de una provincia (costas, bordes) toman la zona más cercana en el mapa; las áreas del CSV y de la leyenda son solo de lo que la capa cubre.
+- Para citar la fuente en los mapas: `import zonas; zonas.FUENTE = "…"` y `zonas.FUENTE_CORTA = "…"` (los créditos largo y corto).
+
+## Capas opcionales
+`pueblos`/`picos`/`montanas` = cuántos rótulos (GeoNames); `rios=True` (OpenStreetMap); `construida=True` (Overture Maps / OpenStreetMap). Se descargan una vez por provincia a `carpeta_datos` (`datos_capas/`); si una capa no está disponible el mapa sale sin ella y las capas activas se añaden a los créditos.
+
+## Datos y licencias
+- Zonas de vida: capa `datos/zonas_de_vida.gpkg` aportada por el autor del proyecto; añade aquí la cita y la licencia de la fuente original.
+- Relieve: Copernicus GLO-30; opcionalmente GEM-15 © Google (CC BY 4.0) o AWS Terrain Tiles (`dem="gem15"`/`"terrarium"`).
+- Límites: IGN (`provincias.gpkg`, `municipios.gpkg`).
+- Capas opcionales: GeoNames (CC BY 4.0), OpenStreetMap (ODbL), Overture Maps (ver la licencia de cada capa).
+- Tipografía: Fira Sans y Liberation Serif (carpeta `fuentes/`, licencia OFL).
