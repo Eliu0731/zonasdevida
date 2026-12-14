@@ -42,6 +42,16 @@ def _comando_blender(params, blender, script="render_bl.py"):
                          "En tu PC:  pip install bpy   (Python 3.11/3.13)  o instala Blender y pasa blender=r'C:\\...\\blender.exe'.")
 
 
+def informar_dispositivo(salida_blender, pedida_gpu=False):
+    """Imprime con qué renderizó Blender (GPU o CPU), a partir de la línea «DISPOSITIVO:» que escribe render_bl.py."""
+    lin = next((l for l in (salida_blender or "").splitlines() if l.startswith("DISPOSITIVO:")), None)
+    disp = lin.split(":", 1)[1].strip() if lin else "desconocido (Blender no lo informó)"
+    print(f"Render de Blender con: {disp}")
+    if pedida_gpu and not disp.startswith("GPU"):
+        print("AVISO: se pidió GPU pero Blender renderizó por CPU. Revisa que la sesión de Colab tenga GPU T4 y vuelve a ejecutar desde la celda 1.")
+    return disp
+
+
 def generar_blender(provincia, salida=None, trabajo="trabajo_blender", anio=2024, dem=None, autor=None,
                     quitar_clases=(), ocultar_vacias=True, ancho=3600, muestras=40, azimut=60, elevacion=34, exageracion=None,
                     sol=2.0, ambiente=0.5, gpu=False, blender=None, mostrar=True, pastel=True, render_existente=None, capa=None, limites=None, fuente_limites=None):
@@ -97,6 +107,7 @@ def generar_blender(provincia, salida=None, trabajo="trabajo_blender", anio=2024
         r = subprocess.run(cmd, capture_output=True, text=True)
     if not render_existente and (r.returncode or not os.path.exists(out_png)):
         print(r.stdout[-1500:], r.stderr[-2500:]); raise SystemExit("falló el render de Blender")
+    if not render_existente: informar_dispositivo(r.stdout, gpu)
     print("render listo")
     # ---- composición final ----
     fuente_lim = fuente_limites or ("IGN (División Político-Administrativa 2023)" if limites else "OpenStreetMap")

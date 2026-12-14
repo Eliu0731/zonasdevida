@@ -12,7 +12,7 @@ Tres diseños:
 Junto a cada mapa se escriben un **GeoPackage** con las zonas recortadas a la provincia y un **CSV** con km² y % por zona (áreas exactas por intersección vectorial, no por conteo de píxeles).
 
 ## Uso
-**Colab:** abre `zonasdevida_colab.ipynb` (botón de arriba) y ejecuta las celdas en orden. La celda **Panel** (`panel_zonas.mostrar()`) da una lista con las 32 provincias, el tipo de mapa, el relieve (DEM), la calidad, y casillas de capas (pueblos, picos, montañas, ríos, huella construida).
+**Colab:** abre `zonasdevida_colab.ipynb` (botón de arriba) y ejecuta las celdas en orden. La celda **Panel** (`panel_zonas.mostrar()`) da una lista con las 32 provincias, el tipo de mapa, el relieve (DEM), la calidad, y casillas de capas (pueblos, picos, montañas, ríos, huella construida). El 3D y el póster con relieve de Blender usan **siempre la GPU** cuando la sesión la tiene (no hay casilla que activar); por eso el cuaderno se abre con **GPU T4** desde el botón de arriba. Si la sesión no tiene GPU, se detienen antes de instalar Blender y explican cómo cambiar a T4 (Entorno de ejecución → Cambiar tipo de entorno → GPU T4); para seguir por CPU a propósito, marca «Permitir CPU» en el panel o `PERMITIR_CPU` en la celda 4. Al renderizar, la salida muestra «Render de Blender con: GPU OPTIX (…)» o avisa si fue por CPU.
 
 **Python:**
 ```python

@@ -103,6 +103,7 @@ def generar_poster(provincia, salida=None, trabajo="trabajo_zonas", anio=2024, d
         r = subprocess.CompletedProcess([], 0, "", "") if (reutilizar_render and os.path.exists(out_png)) else subprocess.run(mb._comando_blender(f"{carp}/params.json", blender), capture_output=True, text=True)
         if r.returncode or not os.path.exists(out_png):
             print(r.stdout[-1500:], r.stderr[-2500:]); raise SystemExit("falló el render de Blender")
+        if r.stdout: mb.informar_dispositivo(r.stdout, gpu)
         print("render listo"); src_rgba = Image.open(out_png).convert("RGBA")
     elif forge3d:
         import time, tempfile

@@ -53,19 +53,23 @@ sc = bpy.context.scene; sc.camera = co
 sc.render.engine = "CYCLES"; sc.cycles.samples = SAMP; sc.cycles.use_denoising = True
 try: sc.cycles.denoiser = "OPENIMAGEDENOISE"
 except Exception: pass
-sc.cycles.device = "CPU"
-if P.get("gpu"):                                            # Colab con GPU: OptiX / CUDA
+sc.cycles.device = "CPU"; dispositivo = "CPU (no se pidió GPU)"
+if P.get("gpu"):                                            # Colab con GPU: primero OptiX, si no CUDA
+    dispositivo = "CPU (Blender no encontró una GPU OptiX ni CUDA)"
     try:
         pr = bpy.context.preferences.addons["cycles"].preferences
         for tipo in ("OPTIX", "CUDA"):
             try:
-                pr.compute_device_type = tipo; pr.get_devices()
+                pr.compute_device_type = tipo
+                try: pr.refresh_devices()
+                except Exception: pr.get_devices()
                 gp = [d for d in pr.devices if d.type == tipo]
                 if gp:
                     for d in pr.devices: d.use = d.type == tipo
-                    sc.cycles.device = "GPU"; print("GPU:", tipo, [d.name for d in gp]); break
-            except Exception: pass
+                    sc.cycles.device = "GPU"; dispositivo = f"GPU {tipo} ({', '.join(sorted(set(d.name for d in gp)))})"; break
+            except Exception as ex: print("no se pudo usar", tipo, ":", ex)
     except Exception as ex: print("sin GPU:", ex)
+print("DISPOSITIVO:", dispositivo, flush=True)                # lo lee mapa_blender.informar_dispositivo()
 sc.render.film_transparent = True
 sc.render.resolution_x = RW; sc.render.resolution_y = int(round(RW * FH / FW)); sc.render.resolution_percentage = 100
 sc.render.threads = 0
