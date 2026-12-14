@@ -34,7 +34,7 @@ def nombre_gpu():
 COMO_PONER_GPU = "Entorno de ejecución → Cambiar tipo de entorno → Acelerador de hardware: GPU T4 → Guardar"
 MSG_SIN_GPU = ("Esta sesión de Colab no tiene GPU y este mapa usa Blender, que por CPU tarda muchísimo más. "
                f"Cambia a GPU: {COMO_PONER_GPU}, y vuelve a ejecutar desde la celda 1. "
-               "Si de verdad quieres seguir por CPU, marca «Permitir CPU» en el panel (o PERMITIR_CPU en la celda 4) y vuelve a generar.")
+               "Si de verdad quieres seguir por CPU, marca «Permitir CPU» en el panel y vuelve a generar.")
 
 
 class SinGPU(RuntimeError):
