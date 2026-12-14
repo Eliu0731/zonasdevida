@@ -11,6 +11,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 ARCHIVO = os.path.join(AQUI, "datos", "zonas_de_vida.gpkg")
 FUENTE = "Mapa de zonas de vida de Holdridge de la República Dominicana"   # texto de los créditos; se puede cambiar (zonas.FUENTE = "...")
 FUENTE_CORTA = "Zonas de vida de Holdridge (RD)"                          # versión corta para la línea de créditos del mapa con pastel
+AUTOR = "@elisaurysuárez"                                                  # autor en los créditos de todos los mapas si no se pasa otro (zonas.AUTOR = "...")
 EPSG = 32619
 
 # código, símbolo, nombre, nota de transición, color. De lo seco (cálido) a lo pluvial (azul) en el piso Subtropical; violetas para Montano Bajo y Montano.

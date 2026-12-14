@@ -97,7 +97,7 @@ def mostrar(carpeta="salidas_zonasdevida"):
     dd_ori = W.Dropdown(options=[("automática", "auto"), ("vertical", "vertical"), ("horizontal", "horizontal")], description="Orientación", layout=W.Layout(width="300px"), style=est)
     t_tit = W.Text(value="", description="Título", placeholder="vacío = nombre de la provincia", layout=ancho, style=est)
     t_sub = W.Text(value="", description="Subtítulo", placeholder="vacío = el de cada tipo de mapa", layout=ancho, style=est)
-    t_aut = W.Text(value="", description="Elaboración", placeholder="vacío = el valor por defecto", layout=ancho, style=est)
+    t_aut = W.Text(value="", description="Elaboración", placeholder="vacío = @elisaurysuárez (zonas.AUTOR)", layout=ancho, style=est)
     cb_pueblos = W.Checkbox(value=False, description="Pueblos", indent=False); cb_picos = W.Checkbox(value=False, description="Picos", indent=False)
     cb_mont = W.Checkbox(value=False, description="Montañas", indent=False); cb_rios = W.Checkbox(value=False, description="Ríos", indent=False)
     cb_cons = W.Checkbox(value=False, description="Huella construida", indent=False)

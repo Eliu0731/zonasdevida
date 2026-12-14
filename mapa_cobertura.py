@@ -258,6 +258,7 @@ def generar(provincia, salida=None, trabajo="trabajo_zonas", anio=2024, dem=None
     sus píxeles pasan a la clase vecina y desaparecen de la leyenda. dem: ver cargar_datos ("cop30"/"gem15"/"terrarium"/propio).
     pueblos/picos/montanas = n rótulos de cada tipo (GeoNames); rios / construida = True dibuja ríos (OpenStreetMap) / huella de edificios (Overture Maps); carpeta_datos = caché de esas capas."""
     global FUENTE_LIMITES
+    autor = autor or zv.AUTOR         # autor de los créditos (zonas.AUTOR) si no se pasa otro
     FUENTE_LIMITES = limites          # p. ej. dict(archivo="provincias.gpkg", campo="TOPONIMIA") para usar el IGN en vez de OSM
     fuente_lim = fuente_limites or ("IGN (División Político-Administrativa 2023)" if limites else "OpenStreetMap")
     slug = _slug(provincia)
@@ -328,7 +329,9 @@ def generar(provincia, salida=None, trabajo="trabajo_zonas", anio=2024, dem=None
         for k, c in enumerate(pal):
             r_, c_ = divmod(k, 4); dr.rectangle([CW - (380 - c_ * 62) * S, CH_ - (470 - r_ * 62) * S, CW - (322 - c_ * 62) * S, CH_ - (412 - r_ * 62) * S], fill=pal[c])
     cred = f"Fuente: {zv.FUENTE_CORTA} y {nombre_dem(dem)} | Límite: {fuente_lim}" + (f" | {autor}" if autor else "") + " | Blender+Claude"
-    centro(cred, (CH_ / S) - 170, F("Regular", 62), fill=(30, 30, 30))
+    tam_c = 62
+    while tam_c > 34 and dr.textlength(cred, font=F("Regular", tam_c)) > 0.94 * CW: tam_c -= 1      # que los créditos quepan siempre en el ancho
+    centro(cred, (CH_ / S) - 170, F("Regular", tam_c), fill=(30, 30, 30))
     extra = cc.fuentes_capas(pueblos, picos, montanas, rios, construida)
     if extra: centro("Capas: " + "; ".join(extra), (CH_ / S) - 90, F("Regular", 62), fill=(30, 30, 30))
     img.convert("RGB").save(salida, quality=93)

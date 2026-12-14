@@ -57,6 +57,7 @@ def generar_blender(provincia, salida=None, trabajo="trabajo_blender", anio=2024
                     sol=2.0, ambiente=0.5, gpu=False, blender=None, mostrar=True, pastel=True, render_existente=None, capa=None, limites=None, fuente_limites=None):
     """ancho: px del render (3600 = alta calidad; 1800 = borrador rápido). azimut: de dónde viene el sol (60 = ENE, sombra a la izquierda;
     315 = NO, sombra a la derecha-abajo). exageracion: None = automática según el relieve. gpu=True usa OptiX/CUDA si hay GPU."""
+    autor = autor or mc.zv.AUTOR       # autor de los créditos (zonas.AUTOR) si no se pasa otro
     mc.FUENTE_LIMITES = limites        # p. ej. dict(archivo="provincias.gpkg", campo="TOPONIMIA") para usar el IGN
     D = mc.cargar_datos(provincia, trabajo, anio, dem, quitar_clases, sin_lc=bool(capa))
     slug, lc, z, K, pal = D["slug"], D["lc"], D["z"], D["K"], D["pal"]
