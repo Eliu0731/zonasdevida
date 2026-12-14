@@ -39,7 +39,7 @@ Notas sobre los datos:
 - El archivo trae «tansición» y «transicion» sin tilde en dos nombres; los mapas usan los nombres normalizados de `zonas.py` (el símbolo es la clave).
 - Los huecos de la capa dentro de una provincia (costas, bordes) toman la zona más cercana en el mapa; las áreas del CSV y de la leyenda son solo de lo que la capa cubre.
 - Para citar la fuente en los mapas: `import zonas; zonas.FUENTE = "…"` y `zonas.FUENTE_CORTA = "…"` (los créditos largo y corto).
-- Los créditos de todos los mapas (pastel, póster y 3D) llevan el autor **@elisaurysuárez** (`zonas.AUTOR`). Para otro nombre en un mapa, escríbelo en «Elaboración» del panel o pasa `autor=` (`elaboracion=` en el póster); para cambiarlo siempre, `zonas.AUTOR = "…"`.
+- Los créditos de todos los mapas (pastel, póster y 3D) llevan fijo el autor **@elisaurysuárez** (`zonas.AUTOR`).
 
 ## Capas opcionales
 `pueblos`/`picos`/`montanas` = cuántos rótulos (GeoNames); `rios=True` (OpenStreetMap); `construida=True` (Overture Maps / OpenStreetMap). Se descargan una vez por provincia a `carpeta_datos` (`datos_capas/`); si una capa no está disponible el mapa sale sin ella y las capas activas se añaden a los créditos.

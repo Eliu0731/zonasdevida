@@ -97,7 +97,6 @@ def mostrar(carpeta="salidas_zonasdevida"):
     dd_ori = W.Dropdown(options=[("automática", "auto"), ("vertical", "vertical"), ("horizontal", "horizontal")], description="Orientación", layout=W.Layout(width="300px"), style=est)
     t_tit = W.Text(value="", description="Título", placeholder="vacío = nombre de la provincia", layout=ancho, style=est)
     t_sub = W.Text(value="", description="Subtítulo", placeholder="vacío = el de cada tipo de mapa", layout=ancho, style=est)
-    t_aut = W.Text(value="", description="Elaboración", placeholder="vacío = @elisaurysuárez (zonas.AUTOR)", layout=ancho, style=est)
     cb_pueblos = W.Checkbox(value=False, description="Pueblos", indent=False); cb_picos = W.Checkbox(value=False, description="Picos", indent=False)
     cb_mont = W.Checkbox(value=False, description="Montañas", indent=False); cb_rios = W.Checkbox(value=False, description="Ríos", indent=False)
     cb_cons = W.Checkbox(value=False, description="Huella construida", indent=False)
@@ -159,7 +158,7 @@ def mostrar(carpeta="salidas_zonasdevida"):
                     import mapa_blender as mb
                     print("Instalando Blender (una sola vez por sesión, ≈1 min)…"); estado["blender"] = mb.instalar_blender()
                 print(f"Generando {dict(pastel='mapa con pastel', poster='póster').get(tipo, '3D')} de {dd_prov.label}…")
-                arch = generar_una(prov, tipo, dd_dem.value, dd_cal.value, t_tit.value.strip() or None, t_sub.value.strip() or None, t_aut.value.strip() or None,
+                arch = generar_una(prov, tipo, dd_dem.value, dd_cal.value, t_tit.value.strip() or None, t_sub.value.strip() or None, None,
                                   progreso=prog, blender=estado["blender"], gpu=bool(estado["gpu"]), carpeta=carpeta,
                                   pueblos=(n_pue.value if cb_pueblos.value else 0), picos=(n_pic.value if cb_picos.value else 0), montanas=(3 if cb_mont.value else 0),
                                   rios=cb_rios.value, construida=cb_cons.value, relieve_bl=cb_bl.value, orientacion=dd_ori.value)
@@ -182,6 +181,6 @@ def mostrar(carpeta="salidas_zonasdevida"):
                 descargar([os.path.join(carpeta, hist.value)])           # solo la imagen JPG
     b_redesc.on_click(redescargar); refrescar_hist()
     panel = W.VBox([W.HTML("<h3>Mapas de zonas de vida de Holdridge</h3><div style='font:12px sans-serif;color:#555'>Elige la provincia de la lista, el tipo de mapa y las capas que quieras, y pulsa <b>Generar mapa</b>. Cada mapa trae también su GeoPackage y su tabla de km² por zona. Puedes repetir con otra provincia las veces que quieras.</div>"),
-                    dd_prov, tb_tipo, dd_dem, dd_cal, dd_ori, t_tit, t_sub, t_aut, capas_caja, cb_bl, html_gpu, W.HBox([cb_cpu, cb_desc]),
+                    dd_prov, tb_tipo, dd_dem, dd_cal, dd_ori, t_tit, t_sub, capas_caja, cb_bl, html_gpu, W.HBox([cb_cpu, cb_desc]),
                     b_gen, barra, etq, out, W.HBox([hist, b_redesc])])
     display(panel); return dict(provincia=dd_prov, tipo=tb_tipo, generar=generar, panel=panel)
