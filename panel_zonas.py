@@ -168,7 +168,7 @@ def mostrar(carpeta="salidas_zonasdevida"):
                 im = Image.open(arch[0]); im.thumbnail((1200, 1500)); vp = os.path.join(carpeta, "_vista.jpg"); im.convert("RGB").save(vp, quality=90); display(IPImage(vp))
                 print(f"Listo en {(time.time() - t0) / 60:.1f} min: {', '.join(os.path.basename(a) for a in arch)}")
                 refrescar_hist(); barra.bar_style = "success"; prog(1.0, f"Listo en {(time.time() - t0) / 60:.1f} min")
-                if cb_desc.value: descargar(arch)
+                if cb_desc.value: descargar(arch[:1])                       # solo la imagen JPG; el GeoPackage y el CSV quedan en la carpeta
             except BaseException as e:
                 if isinstance(e, KeyboardInterrupt): raise
                 barra.bar_style = "danger"; etq.value = "<span style='font:12px sans-serif;color:#b00'>Falló (ver detalle abajo)</span>"
@@ -179,7 +179,7 @@ def mostrar(carpeta="salidas_zonasdevida"):
     def redescargar(_):
         with out:
             if hist.value:
-                base = os.path.splitext(os.path.join(carpeta, hist.value))[0]; descargar([os.path.join(carpeta, hist.value), base + ".gpkg", base + "_zonas.csv"])
+                descargar([os.path.join(carpeta, hist.value)])           # solo la imagen JPG
     b_redesc.on_click(redescargar); refrescar_hist()
     panel = W.VBox([W.HTML("<h3>Mapas de zonas de vida de Holdridge</h3><div style='font:12px sans-serif;color:#555'>Elige la provincia de la lista, el tipo de mapa y las capas que quieras, y pulsa <b>Generar mapa</b>. Cada mapa trae también su GeoPackage y su tabla de km² por zona. Puedes repetir con otra provincia las veces que quieras.</div>"),
                     dd_prov, tb_tipo, dd_dem, dd_cal, dd_ori, t_tit, t_sub, t_aut, capas_caja, cb_bl, html_gpu, W.HBox([cb_cpu, cb_desc]),
