@@ -178,7 +178,7 @@ def _componer(src, provincia, anio, autor, pal, pct=None, nombres=None, T=None, 
         dr.text((lx + 185 * S, y - 6 * S), main, font=F("Regular", tam_l), fill=(20, 20, 20))
         if sub: dr.text((lx + 185 * S, y + 74 * S), sub, font=F("Regular", tam_l * 0.62), fill=(95, 95, 95)); y += 50 * S
         y += 90 * S
-    pie = T.get("pie") or (f"Fuente: {mc.zv.FUENTE_CORTA} y {mc.nombre_dem(dem)} | Límite: {fuente_lim}" + (f" | {autor}" if autor else "") + " | Blender+Claude")
+    pie = T.get("pie") or (f"Fuente: {mc.zv.FUENTE_CORTA} y {mc.nombre_dem(dem)} | Límite: {fuente_lim}" + (f" | {autor}" if autor else "") + f" | {mc.zv.INSPIRACION}")
     tam = 56
     while tam > 30 and dr.textlength(pie, font=F("Regular", tam)) > 0.94 * CW: tam -= 1          # que el pie quepa siempre en el ancho
     centro(pie, (CH / S) - 150, F("Regular", tam), fill=(30, 30, 30))

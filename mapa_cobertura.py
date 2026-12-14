@@ -328,7 +328,7 @@ def generar(provincia, salida=None, trabajo="trabajo_zonas", anio=2024, dem=None
         img.paste(Image.new("RGB", sil.size, (0, 0, 0)), (int(CW - 640 * S), int(CH_ - 470 * S)), sil)
         for k, c in enumerate(pal):
             r_, c_ = divmod(k, 4); dr.rectangle([CW - (380 - c_ * 62) * S, CH_ - (470 - r_ * 62) * S, CW - (322 - c_ * 62) * S, CH_ - (412 - r_ * 62) * S], fill=pal[c])
-    cred = f"Fuente: {zv.FUENTE_CORTA} y {nombre_dem(dem)} | Límite: {fuente_lim}" + (f" | {autor}" if autor else "") + " | Blender+Claude"
+    cred = f"Fuente: {zv.FUENTE_CORTA} y {nombre_dem(dem)} | Límite: {fuente_lim}" + (f" | {autor}" if autor else "") + f" | {zv.INSPIRACION}"
     tam_c = 62
     while tam_c > 34 and dr.textlength(cred, font=F("Regular", tam_c)) > 0.94 * CW: tam_c -= 1      # que los créditos quepan siempre en el ancho
     centro(cred, (CH_ / S) - 170, F("Regular", tam_c), fill=(30, 30, 30))

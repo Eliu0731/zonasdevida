@@ -58,8 +58,7 @@ def generar_poster(provincia, salida=None, trabajo="trabajo_zonas", anio=2024, d
     orientacion: 'auto' (según la forma de la provincia), 'horizontal' o 'vertical'. lado_largo: px del lado mayor (6000 = 3:2 a 200 dpi, 30 cm).
     pueblos/picos/montanas = n rótulos de cada tipo (GeoNames); rios / construida = True dibuja ríos (OpenStreetMap) / huella de edificios (Overture Maps); carpeta_datos = caché de esas capas."""
     mc.FUENTE_LIMITES = limites
-    motor = "Blender+Claude" if blender else ("forge3d+Claude" if forge3d else "Claude")
-    elaboracion = f"{elaboracion or zv.AUTOR} | {motor}"                  # autor (zonas.AUTOR si no se pasa otro) y con qué se hizo
+    elaboracion = f"{elaboracion or zv.AUTOR} | {zv.INSPIRACION}"          # autor (zonas.AUTOR si no se pasa otro) e inspiración
     fuente_lim = fuente_limites or ("IGN (División Político-Administrativa 2023)" if limites else "OpenStreetMap")
     slug = mc._slug(provincia); salida = salida or f"poster_{slug}_cobertura.jpg"
     D = mc.cargar_datos(provincia, trabajo, anio, dem, quitar_clases)
